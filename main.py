@@ -178,8 +178,6 @@ BLUSH = (250, 160, 140)
 
 
 def draw_monitor():
-    # glow halo behind the screen
-    ellipse(512, 190, 470, 210, (52, 74, 110))
     rrect(70, 36, 884, 330, 26, INK)
     rrect(82, 48, 860, 306, 20, MONITOR)
     rrect(102, 68, 820, 266, 12, SCREEN)
@@ -187,17 +185,18 @@ def draw_monitor():
     for i, c in enumerate([(240, 110, 110), (250, 200, 90), (120, 210, 140)]):
         circle(132 + i * 38, 88, 11, c)
     # the gibberish the cat just typed, line after line
+    # full-width lines, so gibberish peeks out on BOTH sides of the head
     lines = [
-        "asdfghjkl;;;;asdfghjkl",
-        "qwertyuiop qwertyuiop",
-        "zxcvbnm,,,,zxcvbnm,,",
-        "aaaa ssss dddd ffff gg",
-        "hjkl; hjkl; hjkl; hjkl;",
+        "asdfghjkl;;;;asdfghjkl;;;;asdf",
+        "qwertyuiop qwertyuiop qwertyui",
+        "zxcvbnm,,,,zxcvbnm,,,,zxcvbnm,",
+        "aaaa ssss dddd ffff gggg hhhh ",
+        "hjkl; hjkl; hjkl; hjkl; hjkl; ",
     ]
     for i, line in enumerate(lines):
-        text(128, 126 + i * 42, line, 4, SCREEN_INK)
-    # blinking-style cursor block after the last line
-    rect(128 + 22 * 24, 126 + 4 * 42, 18, 28, (220, 70, 90))
+        text(122, 126 + i * 42, line, 4, SCREEN_INK)
+    # red cursor block at the end of the last line, clear of the head
+    rect(122 + 30 * 24, 126 + 4 * 42, 18, 28, (220, 70, 90))
 
 
 def draw_keyboard():
@@ -215,20 +214,20 @@ def draw_keyboard():
             if kx + 44 > 768:
                 break
             # the cluster under the planted paw lights up
-            hit = 250 < kx < 440 and ri >= 1
+            hit = 190 < kx < 540 and ri >= 1
             rrect(kx, ky, 44, 34, 7, KEY_HIT if hit else KEY)
     # spacebar
     rrect(300, 924, 300, 34, 7, KEY)
 
 
 def draw_mouse():
-    # cord curling up toward the monitor
-    arc(884, 806, 66, 60, 200, 340, 9, INK)
+    # wireless mouse: the accused. A tiny red LED, caught red-handed too.
     ellipse(888, 906, 74, 62, INK)
     ellipse(888, 900, 66, 55, MOUSE_GREY)
     capsule(888, 852, 888, 900, 7, INK)          # button split
     ellipse(888, 876, 10, 18, INK)               # scroll wheel
     ellipse(888, 874, 6, 13, (90, 98, 124))
+    circle(888, 928, 7, (230, 70, 80))           # glowing LED
 
 
 def draw_cat():
@@ -240,6 +239,8 @@ def draw_cat():
     capsule(cx - 210, 800, cx - 318, 762, 48, FUR)
     capsule(cx - 318, 762, cx - 342, 646, 44, FUR)
     capsule(cx - 340, 680, cx - 344, 640, 46, FUR_DARK)   # dark tail tip
+    capsule(cx - 338, 722, cx - 312, 716, 16, FUR_DARK)   # tail rings,
+    capsule(cx - 330, 762, cx - 300, 758, 16, FUR_DARK)   # so it reads tail
 
     # body: a round loaf parked on the desk/keyboard
     ellipse(cx, 742, 262, 226, INK)
